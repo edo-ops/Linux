@@ -68,7 +68,7 @@
 | Remplacer | `sed 's/a/b/g' f` · `sed -i.bak 's/a/b/g' f` |
 | Colonnes et conditions | `awk -F: '$3 >= 1000 {print $1}' /etc/passwd` |
 | Regex étendue | `grep -E "erreur\|warning" f` |
-| Lignes vides / commentaires | `grep -vE '^[[:space:]]*(#\|$)' f` |
+| Lignes vides / commentaires | `grep -vE '^[[:space:]]*(#|$)' f` |
 
 ## Shell et scripts
 
