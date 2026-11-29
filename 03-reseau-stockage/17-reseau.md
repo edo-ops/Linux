@@ -73,20 +73,49 @@ sudo lsof -i -P -n | grep LISTEN
 
 Selon la distribution, la configuration réseau est gérée par :
 
-| Outil | Distributions | Fichiers |
+| Outil | Distributions | Fichiers / commandes |
 |---|---|---|
-| **Netplan** | Ubuntu Server | `/etc/netplan/*.yaml` → `sudo netplan apply` |
-| **NetworkManager** | Fedora, RHEL, Ubuntu Desktop | `nmcli`, `nmtui` |
-| **ifupdown** | Debian (classique) | `/etc/network/interfaces` |
-| **systemd-networkd** | multiples | `/etc/systemd/network/*.network` |
+| **ifupdown** | **Debian Server (classique, référence ici)** | `/etc/network/interfaces` → `sudo ifup` / `ifdown`, `systemctl restart networking` |
+| **Netplan** | Ubuntu Server ; installable sur Debian (`netplan.io`) | `/etc/netplan/*.yaml` → `sudo netplan apply` (`renderer: networkd`) |
+| **NetworkManager** | Debian Desktop, Fedora/RHEL, Ubuntu Desktop | `nmcli`, `nmtui` |
+| **systemd-networkd** | Debian (alternative serveur/cloud) | `/etc/systemd/network/*.network` |
 
-Exemple Netplan (IP statique) :
+Exemple Debian avec **ifupdown** (IP statique sur `eth0`) :
+
+```text
+source /etc/network/interfaces.d/*
+
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet static
+    address 192.168.1.50/24
+    gateway 192.168.1.1
+    dns-nameservers 1.1.1.1 9.9.9.9
+```
+
+```bash
+sudo apt install -y ifupdown resolvconf   # si absents d'une installation minimale
+sudo ifdown eth0 && sudo ifup eth0        # ou : sudo systemctl restart networking
+ip -br addr show eth0
+```
+
+`dns-nameservers` nécessite le paquet `resolvconf` ; sans lui, configurez le résolveur via `/etc/systemd/resolved.conf` ou `/etc/resolv.conf` selon le service utilisé.
+
+Équivalent **Netplan sur Debian** (le renderer `networkd` est recommandé pour rester cohérent avec systemd) :
+
+```bash
+sudo apt install -y netplan.io
+```
 
 ```yaml
 network:
   version: 2
+  renderer: networkd
   ethernets:
     eth0:
+      dhcp4: false
       addresses: [192.168.1.50/24]
       routes:
         - to: default
@@ -95,7 +124,13 @@ network:
         addresses: [1.1.1.1, 9.9.9.9]
 ```
 
-Exemple `nmcli` :
+```bash
+sudo netplan try && sudo netplan apply
+```
+
+> Ne gérez **pas** la même interface avec ifupdown et Netplan en même temps : commentez les lignes concernées dans `/etc/network/interfaces` avant de passer à Netplan.
+
+Exemple `nmcli` (NetworkManager, surtout sur Desktop) :
 
 ```bash
 nmcli device status

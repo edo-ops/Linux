@@ -42,34 +42,62 @@ Construire un serveur Linux qui fait **routeur/passerelle** pour un réseau loca
 
 ## 29.3 Étape 1 — Adressage et routage du serveur
 
-Sur `srv-gw`, avec Netplan (`/etc/netplan/01-reseau.yaml`) :
+Sur `srv-gw`, configuration Debian avec **ifupdown** (`/etc/network/interfaces`) :
+
+```text
+source /etc/network/interfaces.d/*
+
+auto lo
+iface lo inet loopback
+
+# WAN : adresse obtenue par DHCP (la passerelle vient du routeur upstream)
+allow-hotplug ens18
+iface ens18 inet dhcp
+
+# LAN : adresse fixe, AUCUNE passerelle ici
+auto ens19
+iface ens19 inet static
+    address 192.168.56.1/24
+```
+
+```bash
+sudo apt install -y ifupdown          # si absent d'une installation minimale
+sudo ifup ens18
+sudo ifup ens19
+# ou, si les interfaces sont déjà déclarées et actives :
+sudo systemctl restart networking
+
+ip -br addr                           # vérifier les deux adresses
+ip route                              # la route par défaut doit passer par ens18
+```
+
+> Une seule interface doit porter la passerelle par défaut : ici c'est `ens18` (DHCP). Ne mettez **pas** de `gateway` sur `ens19` — le serveur est lui-même la passerelle du LAN. Si vous souhaitez des serveurs DNS fixes pour le serveur lui-même, installez `resolvconf` et ajoutez `dns-nameservers 1.1.1.1 9.9.9.9` sous `iface ens18 inet dhcp`.
+
+Variante **Netplan sur Debian** (si vous préférez YAML) :
+
+```bash
+sudo apt install -y netplan.io
+```
+
+`/etc/netplan/01-reseau.yaml` :
 
 ```yaml
 network:
   version: 2
+  renderer: networkd
   ethernets:
     ens18:                 # WAN
       dhcp4: true
     ens19:                 # LAN
-      dhcp4: no
+      dhcp4: false
       addresses: [192.168.56.1/24]
 ```
 
 ```bash
 sudo netplan try && sudo netplan apply
-ip -br addr
 ```
 
-Sur Debian classique, équivalent dans `/etc/network/interfaces` :
-
-```text
-auto ens18
-iface ens18 inet dhcp
-
-auto ens19
-iface ens19 inet static
-    address 192.168.56.1/24
-```
+N'utilisez **pas** en même temps ifupdown et Netplan pour les mêmes interfaces : commentez les entrées correspondantes dans `/etc/network/interfaces` avant de passer à Netplan.
 
 Activez le **forwarding IPv4** (sinon le serveur ne routera jamais entre ses deux cartes) :
 
@@ -322,7 +350,7 @@ Options bonus (au choix) :
 - **Sauvegardes** de `/etc` et des configurations avec `tar` (chapitre 20) ou `restic`.
 - **Monitoring** : `netdata` ou Prometheus + node_exporter (chapitre 22).
 - **TLS/StartTLS** pour LDAP et FTPS.
-- **IPv6** sur le LAN avec `radvd` ou Netplan.
+- **IPv6** sur le LAN avec `radvd` (ou `systemd-networkd` si vous avez choisi Netplan).
 - **Script de test automatique** qui rejoue la checklist ci-dessous et affiche `OK / ÉCHEC` par service.
 
 ## 29.9 Checklist de validation (depuis `cli-lan`)
@@ -343,7 +371,7 @@ Options bonus (au choix) :
 ## 29.10 Livrables attendus
 
 1. Un **schéma** de la topologie avec les adresses IP et les noms d'interfaces.
-2. Les **fichiers de configuration** commentés : Netplan, `sysctl`, dnsmasq, nftables, slapd/LDIF, sssd, vsftpd.
+2. Les **fichiers de configuration** commentés : `/etc/network/interfaces` (ou Netplan), `sysctl`, dnsmasq, nftables, slapd/LDIF, sssd, vsftpd.
 3. Un **compte rendu des tests** (commandes + sorties) en suivant la checklist.
 4. Une **section incidents** : ce qui a cassé, pourquoi, comment vous avez réparé (ex. oubli de `ip_forward`, SSH bloqué par le pare-feu, ports passifs FTP non ouverts).
 5. Une piste d'amélioration justifiée (StartTLS, monitoring, sauvegardes, IPv6…).
