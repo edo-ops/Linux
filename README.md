@@ -78,4 +78,4 @@ Ressources complémentaires du TP : [script de vérification automatique](06-pro
 
 ## Licence
 
-Ce cours est libre d'utilisation. Adaptez-le, partagez-le et améliorez-le : les corrections et contributions sont les bienvenues.
+Ce cours est distribué sous [licence MIT](LICENSE). Vous pouvez l'utiliser, le modifier et le redistribuer, y compris à des fins commerciales, à condition de conserver le texte de la licence et la mention de copyright. Aucune garantie n'est fournie.
