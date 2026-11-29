@@ -1,4 +1,4 @@
-[← 28. Pour aller plus loin](../05-reference-pratique/28-aller-plus-loin.md) · [Sommaire](../README.md)
+[← 28. Pour aller plus loin](../05-reference-pratique/28-aller-plus-loin.md) · [Sommaire](../README.md) · [Corrigés des pannes](corriges-pannes.md)
 
 ---
 
@@ -358,15 +358,31 @@ Options bonus (au choix) :
 | Test | Commande | Résultat attendu |
 |---|---|---|
 | DHCP | `ip -4 addr show` | adresse dans `192.168.56.100-200` |
-| Passerelle | `ip route` | `default via 192.168.56.1` |
+| Passerelle | `ip route get 1.1.1.1` | `via 192.168.56.1 dev …` |
 | Ping passerelle | `ping -c 3 192.168.56.1` | 0 % perte |
 | NAT / Internet | `ping -c 3 1.1.1.1` | 0 % perte via `srv-gw` |
 | DNS local | `dig @192.168.56.1 routeur.tp.lan` | `192.168.56.1` |
 | DNS externe | `dig @192.168.56.1 example.org` | résolution via le relais |
 | LDAP | `getent passwd tpuser` puis `su - tpuser` | entrée LDAP, connexion réussie |
 | FTP | `lftp -u ftpuser ftp://ftp.tp.lan` | upload/download OK |
-| Pare-feu | `sudo nft list ruleset` (sur `srv-gw`) | policy `drop` + règles du LAN |
+| Bail DHCP (sur `srv-gw`) | `cat /var/lib/dnsmasq/dnsmasq.leases` | une ligne avec l'IP de `cli-lan` |
+| Pare-feu (sur `srv-gw`) | `sudo nft list ruleset` | policy `drop` + règles du LAN |
+| **WAN : LDAP fermé** | depuis l'hôte : `nc -zv IP_WAN 389` | connexion refusée / timeout |
+| **WAN : DNS fermé** | depuis l'hôte : `dig @IP_WAN example.org` | timeout |
+| **WAN : FTP fermé** | depuis l'hôte : `nc -zv IP_WAN 21` | connexion refusée / timeout |
 | Journal | `journalctl -u dnsmasq -u slapd -u vsftpd -n 50` | pas d'erreur bloquante |
+
+Les trois tests **WAN** sont aussi importants que les autres : ils prouvent que les services du LAN ne sont pas exposés à l'extérieur. Remplacez `IP_WAN` par l'adresse de `ens18`.
+
+Un script de vérification est fourni dans [`verifier-tp.sh`](verifier-tp.sh) :
+
+```bash
+./verifier-tp.sh client                 # sur cli-lan
+sudo ./verifier-tp.sh server            # sur srv-gw
+./verifier-tp.sh wan 192.168.1.50       # depuis l'hôte / le WAN
+```
+
+Il affiche `OK` ou `ÉCHEC` par contrôle et termine avec un code non nul si quelque chose manque. Il ne remplace pas le test manuel de transfert FTP (`put`/`get`), mais il couvre l'essentiel de la checklist.
 
 ## 29.10 Livrables attendus
 
@@ -387,6 +403,16 @@ Options bonus (au choix) :
 | FTP se connecte mais `ls` bloque | ports passifs non ouverts ou `pasv_address` faux | `lftp -d`, `sudo nft list ruleset` |
 | Plus d'accès SSH après nftables | règle input trop stricte | console VM, `iif $WAN tcp dport 22 ip saddr VOTRE_IP accept` |
 
+## 29.12 Scénarios de panne guidés
+
+Une fois le TP validé, cassez volontairement le service trois fois, une panne à la fois, puis réparez sans lire les corrigés. Utilisez [`verifier-tp.sh`](verifier-tp.sh) pour confirmer le retour à la normale.
+
+1. **Routage coupé** — sur `srv-gw` : `sudo sysctl -w net.ipv4.ip_forward=0`. Le LAN doit encore pinguer la passerelle, mais plus Internet. Cherchez du côté du noyau **et** du NAT.
+2. **FTP bloqué** — retirez la règle nftables des ports passifs (`40000-40100`) et rechargez le pare-feu. La connexion au port 21 réussit, mais `ls` bloque.
+3. **DNS occupé** — relancez `systemd-resolved` sur `srv-gw`. `dig @192.168.56.1 routeur.tp.lan` doit expirer ; regardez qui écoute sur le port 53.
+
+Les diagnostic, correction et vérification détaillés sont dans [`corriges-pannes.md`](corriges-pannes.md). Notez dans votre compte rendu la cause réelle et la commande qui a rétabli le service : c'est souvent là que l'on apprend le plus.
+
 ---
 
-[← 28. Pour aller plus loin](../05-reference-pratique/28-aller-plus-loin.md) · [Sommaire](../README.md)
+[← 28. Pour aller plus loin](../05-reference-pratique/28-aller-plus-loin.md) · [Sommaire](../README.md) · [Corrigés des pannes](corriges-pannes.md)

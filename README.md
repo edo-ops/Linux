@@ -74,6 +74,8 @@ Un cours progressif pour apprendre à utiliser et administrer un système Linux 
 |---|---|---|
 | 29 | [TP final : serveur routeur et services LAN](06-projet-final/29-tp-final.md) | 2 cartes réseau, routage/NAT, DHCP, DNS, LDAP, FTP, nftables |
 
+Ressources complémentaires du TP : [script de vérification automatique](06-projet-final/verifier-tp.sh) et [corrigés des scénarios de panne](06-projet-final/corriges-pannes.md).
+
 ## Licence
 
 Ce cours est libre d'utilisation. Adaptez-le, partagez-le et améliorez-le : les corrections et contributions sont les bienvenues.
