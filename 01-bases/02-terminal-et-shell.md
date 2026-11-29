@@ -42,7 +42,7 @@ alice@serveur:~$
 |---|---|
 | `alice` | utilisateur courant |
 | `serveur` | nom de la machine |
-| `~` | répertoire courant (`~` = répertoire personnel) |
+| `~` | répertoire courant **abrégé** ; `~` seul désigne le répertoire personnel |
 | `$` | utilisateur normal (`#` pour root) |
 
 ## 2.4 Obtenir de l'aide
@@ -75,7 +75,7 @@ Les pages de manuel sont organisées en **sections** : 1 (commandes), 5 (formats
 | `Ctrl + U` / `Ctrl + K` | effacer vers le début / vers la fin |
 | `Ctrl + W` | effacer le mot précédent |
 | `Alt + .` | réinsérer le dernier argument de la commande précédente |
-| `!!` | répéter la dernière commande (`sudo !!` pour la relancer en root) |
+| `!!` | *expansion d'historique* : répéter la dernière commande (voir §2.6) |
 
 ## 2.6 Historique
 
@@ -83,6 +83,8 @@ Les pages de manuel sont organisées en **sections** : 1 (commandes), 5 (formats
 history             # liste numérotée
 history | grep ssh  # retrouver une commande
 !42                 # relancer la commande n°42
+!!                  # répéter la dernière commande
+sudo !!             # relancer la dernière commande en root
 ```
 
 ## 2.7 Guillemets et échappement

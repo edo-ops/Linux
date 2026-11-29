@@ -12,7 +12,7 @@ cat -n fichier.txt       # avec numéros de ligne
 less fichier.txt         # lecture paginée (q, /motif, n, G, g)
 head -n 20 fichier.txt   # 20 premières lignes
 tail -n 20 fichier.txt   # 20 dernières lignes
-tail -f /var/log/syslog  # suivre un fichier en temps réel (Ctrl+C pour quitter)
+tail -f /var/log/syslog  # suivre en temps réel (Debian ; /var/log/messages sous Red Hat)
 wc -l fichier.txt        # nombre de lignes (-w mots, -c octets)
 ```
 
@@ -45,7 +45,7 @@ grep -A 2 -B 2 "panic" f.log      # 2 lignes de contexte après et avant
 
 ```bash
 grep -E "^[0-9]{3}-[0-9]{4}$" numeros.txt
-grep -v "^#" /etc/ssh/sshd_config | grep -v "^$"   # config sans commentaires ni lignes vides
+grep -vE '^[[:space:]]*(#|$)' /etc/ssh/sshd_config  # ignore commentaires et lignes vides, même avec des espaces
 ```
 
 ## 5.4 Chercher des fichiers avec `find`
@@ -63,6 +63,8 @@ find . -name "*.tmp" -delete              # supprimer les résultats
 find . -name "*.log" -exec gzip {} \;     # exécuter une commande sur chaque résultat
 find . -name "*.txt" -print0 | xargs -0 grep "mot"   # robuste aux espaces dans les noms
 ```
+
+> ⚠️ `-delete` agit **sans confirmation** et de façon irréversible. Remplacez-le d'abord par `-print` pour vérifier la liste, puis relancez avec `-delete`. De même, `-exec gzip {} \;` remplace chaque fichier par une version compressée : testez sur une copie avant de l'appliquer à des données importantes.
 
 Alternatives rapides : `locate nom` (base indexée, `sudo updatedb` pour la rafraîchir) et `which` / `whereis` pour les commandes.
 

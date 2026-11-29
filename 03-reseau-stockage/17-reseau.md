@@ -7,7 +7,7 @@
 ## 17.1 Notions rapides
 
 - **Adresse IP** : identifie une interface (IPv4 `192.168.1.10`, IPv6 `fe80::1`).
-- **Masque / CIDR** : délimite le réseau (`192.168.1.0/24` = 256 adresses).
+- **Masque / CIDR** : délimite le réseau (`192.168.1.0/24` = 256 adresses, dont **254 utilisables** : `.0` = réseau et `.255` = broadcast).
 - **Passerelle** (*gateway*) : routeur permettant de sortir du réseau local.
 - **DNS** : traduit les noms en adresses IP.
 - **Port** : identifie un service sur une machine (80 HTTP, 443 HTTPS, 22 SSH, 53 DNS…).
@@ -39,7 +39,7 @@ traceroute example.org       # chemin parcouru (ou « tracepath »)
 mtr example.org              # traceroute + ping en continu
 curl -I https://example.org  # en-têtes HTTP seulement
 curl -fsSL https://example.org/fichier -o fichier   # télécharger
-curl -v telnet://hote:22     # tester l'ouverture d'un port TCP avec détails
+curl -v --connect-timeout 3 --max-time 5 telnet://hote:22  # test TCP détaillé (si curl supporte telnet)
 wget https://example.org/fichier.tar.gz
 nc -zv hote 443              # tester un port (paquet « netcat »)
 ```
@@ -61,13 +61,13 @@ Le fichier `/etc/hosts` permet des correspondances nom ↔ IP locales, prioritai
 ## 17.5 Connexions et ports en écoute
 
 ```bash
-ss -tulpn                    # ports en écoute (TCP/UDP), avec le processus
+sudo ss -tulpn               # ports en écoute (TCP/UDP), avec le processus
 ss -tn                       # connexions TCP établies
 ss -tn state established '( dport = :443 )'
 sudo lsof -i -P -n | grep LISTEN
 ```
 
-`ss -tulpn` : **t**cp, **u**dp, **l**istening, **p**rocess, **n**umérique.
+`ss -tulpn` : **t**cp, **u**dp, **l**istening, **p**rocess, **n**umérique. Sans `sudo`, le PID n'apparaît que pour les sockets appartenant à votre utilisateur — utilisez `sudo` pour voir tous les processus.
 
 ## 17.6 Configuration persistante
 
@@ -124,7 +124,7 @@ sudo ufw allow 80,443/tcp
 sudo ufw allow from 192.168.1.0/24 to any port 5432
 sudo ufw enable
 sudo ufw status numbered
-sudo ufw delete 3
+sudo ufw delete 3           # ⚠️ supprime la règle n°3 ; les numéros des suivantes se décalent
 ```
 
 **firewalld** (Red Hat / Fedora) :
@@ -136,7 +136,7 @@ sudo firewall-cmd --reload
 sudo firewall-cmd --list-all
 ```
 
-Sous le capot, ces outils pilotent **nftables** (`sudo nft list ruleset`), qui remplace iptables.
+Sous le capot, **firewalld** pilote nftables nativement, tandis qu'**UFW** génère des règles iptables (traduites via `iptables-nft` sur les distributions récentes). Dans les deux cas, `sudo nft list ruleset` affiche le résultat — vérifiez-le après chaque modification.
 
 ---
 

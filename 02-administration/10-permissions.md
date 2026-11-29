@@ -35,8 +35,8 @@ chmod u+x script.sh             # ajouter l'exécution au propriétaire
 chmod g-w fichier.txt           # retirer l'écriture au groupe
 chmod o= fichier.txt            # retirer tous les droits aux autres
 chmod a+r fichier.txt           # lecture pour tous
-chmod -R 755 dossier/           # récursif
-chmod -R u=rwX,g=rX,o= dossier/ # X = exécution seulement pour les répertoires
+chmod -R 755 dossier/           # ⚠️ rend AUSSI tous les fichiers exécutables
+chmod -R u=rwX,g=rX,o= dossier/ # X = exécution pour les répertoires et fichiers déjà exécutables
 
 sudo chown alice fichier.txt            # changer le propriétaire
 sudo chown alice:equipe fichier.txt     # propriétaire et groupe
@@ -59,13 +59,15 @@ umask 077      # fichiers en 600, répertoires en 700 (usage strict)
 |---|---|---|
 | **setuid** | 4000 | un programme s'exécute avec les droits de son **propriétaire** (ex. `passwd`) |
 | **setgid** | 2000 | sur un programme : droits du groupe ; sur un répertoire : les nouveaux fichiers héritent du groupe du répertoire |
-| **sticky bit** | 1000 | sur un répertoire : on ne peut supprimer que ses propres fichiers (ex. `/tmp`) |
+| **sticky bit** | 1000 | sur un répertoire : seul le propriétaire du fichier (ou du répertoire) peut le supprimer (ex. `/tmp`) |
 
 ```bash
 chmod 2775 /srv/projet     # répertoire partagé avec setgid
 chmod +t /srv/depot        # sticky bit
 ls -ld /tmp                # drwxrwxrwt : le « t » final est le sticky bit
 ```
+
+Note : Linux **ignore le bit setuid sur les scripts interprétés** (bash, Python) : il ne s'applique qu'aux binaires. Un binaire setuid root mal écrit est une faille de sécurité classique — à réserver aux cas vraiment nécessaires.
 
 ## 10.6 ACL (permissions fines)
 
@@ -75,9 +77,13 @@ Quand le modèle propriétaire/groupe/autres ne suffit pas :
 sudo apt install acl
 setfacl -m u:bob:rw fichier.txt     # donner rw à bob
 setfacl -m g:equipe:rx dossier/     # donner rx au groupe equipe
+setfacl -d -m g::rwx dossier/       # ACL par défaut : héritage pour les nouveaux fichiers
 getfacl fichier.txt                 # afficher les ACL
 setfacl -x u:bob fichier.txt        # retirer l'entrée de bob
+ls -l fichier.txt                   # un « + » final signale une ACL
 ```
+
+`getfacl` affiche une ligne `mask::` : le **masque** plafonne les droits effectifs des utilisateurs et groupes nommés. Une entrée qui paraît large peut donc être réduite par le masque.
 
 ---
 

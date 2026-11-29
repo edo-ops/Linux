@@ -32,13 +32,13 @@ Pour exécuter un script du répertoire courant, il faut le préfixer : `./scrip
 
 | Fichier | Quand est-il lu ? |
 |---|---|
-| `~/.bashrc` | shells interactifs non-login (nouveau terminal) |
-| `~/.bash_profile` ou `~/.profile` | shells de connexion (login, SSH) |
+| `~/.bashrc` | shells interactifs non-login (nouveau terminal) ; aussi lu par les shells *login* Debian via `~/.profile` |
+| `~/.bash_profile`, `~/.bash_login` ou `~/.profile` | shells de connexion (login, SSH) — Bash s'arrête au **premier** trouvé |
 | `~/.bash_logout` | à la déconnexion |
-| `/etc/profile`, `/etc/bash.bashrc` | configuration globale |
-| `/etc/environment` | variables globales (format `CLE=valeur`) |
+| `/etc/profile`, `/etc/bash.bashrc` (Debian) ou `/etc/bashrc` (Red Hat) | configuration globale |
+| `/etc/environment` | variables globales (format `CLE=valeur`, sans expansion shell) |
 
-Après modification : `source ~/.bashrc` (ou `. ~/.bashrc`).
+Après modification : `source ~/.bashrc` (ou `. ~/.bashrc`). Pour une variable utilisée par un service systemd, préférez `EnvironmentFile=` dans l'unité : son contenu n'est **pas** un script shell (pas d'`export`, ni de substitutions).
 
 ## 14.4 Alias et fonctions
 

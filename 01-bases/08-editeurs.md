@@ -20,7 +20,7 @@ nano fichier.txt
 
 ## 8.2 `vim` : puissant et omniprésent
 
-`vi` ou `vim` est installé presque partout. Il fonctionne par **modes**.
+`vi` est présent sur la plupart des distributions, mais pas dans toutes les images conteneur minimales (`sudo apt install vim` si besoin ; `vi` y est parfois un simple `vim.tiny`). `vim` fonctionne par **modes**.
 
 | Mode | Accès | Usage |
 |---|---|---|
@@ -41,7 +41,7 @@ u             annuler                   Ctrl+R   rétablir
 gg  /  G      début / fin du fichier    :42  aller à la ligne 42
 ```
 
-Pour apprendre : lancez `vimtutor`.
+Pour apprendre : lancez `vimtutor` (fourni par le paquet complet `vim`, pas toujours par `vim-tiny`).
 
 ---
 

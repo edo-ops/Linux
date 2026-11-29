@@ -73,6 +73,8 @@ Persistent=true
 WantedBy=timers.target
 ```
 
+Pour une exécution **toutes les 10 minutes**, remplacez `OnCalendar=*-*-* 02:30:00` par `OnCalendar=*:0/10` (ou `OnUnitActiveSec=10min` pour 10 minutes après la fin de l'exécution précédente), en conservant `Persistent=true` pour le rattrapage.
+
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable --now sauvegarde.timer
