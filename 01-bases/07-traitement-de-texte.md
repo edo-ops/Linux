@@ -37,7 +37,7 @@ sed '3d' f.txt                          # supprime la ligne 3
 ```bash
 awk '{print $1}' f.txt                       # 1re colonne (séparateur : espaces)
 awk -F: '{print $1, $3}' /etc/passwd         # séparateur « : »
-awk '$3 > 1000' /etc/passwd                  # filtre sur une condition
+awk -F: '$3 > 1000' /etc/passwd              # filtre sur une condition (UID > 1000)
 awk -F: '$3 >= 1000 {print $1}' /etc/passwd  # utilisateurs « humains »
 awk '{somme += $2} END {print somme}' f.txt  # total d'une colonne
 awk 'END {print NR}' f.txt                   # nombre de lignes

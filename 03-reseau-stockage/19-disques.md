@@ -26,7 +26,8 @@ Les disques apparaissent comme `/dev/sda`, `/dev/vda` (virtuel) ou `/dev/nvme0n1
 | `ext4` | défaut historique, robuste et polyvalent |
 | `xfs` | défaut RHEL, excellent pour les gros volumes |
 | `btrfs` | instantanés, compression |
-| `vfat` / `exfat` | clés USB, partition EFI |
+| `vfat` | clés USB et **partition EFI (FAT32 obligatoire)** |
+| `exfat` | clés USB / cartes SD très volumineuses (pas d'ESP UEFI) |
 | `tmpfs` | système de fichiers en RAM (`/run`, `/dev/shm`) |
 
 ## 19.3 Ajouter un disque : étapes complètes
@@ -62,6 +63,8 @@ sudo mount -a            # teste le fstab : toute erreur doit être corrigée av
 sudo findmnt --verify    # vérification supplémentaire
 ```
 
+Attention : `mount -a` ignore les points déjà montés. Si `/data` est encore monté (ligne 48), démontez-le avant de tester la nouvelle entrée : `sudo umount /data && sudo mount -a`. `findmnt --verify` reste utile sans démontage.
+
 Une erreur dans `/etc/fstab` peut empêcher le démarrage : utilisez l'**UUID** (stable) plutôt que `/dev/sdb1` (qui peut changer) et l'option `nofail` pour les disques non critiques.
 
 Démonter : `sudo umount /data` (si « target is busy », cherchez ce qui l'utilise avec `lsof +f -- /data`).
@@ -74,11 +77,14 @@ Démonter : `sudo umount /data` (si « target is busy », cherchez ce qui l'util
 Disques physiques → PV (Physical Volume) → VG (Volume Group) → LV (Logical Volume) → système de fichiers
 ```
 
+> ⚠️ Même prudence qu'en §19.3 : `pvcreate` écrit des métadonnées et **détruit les données existantes** sur les disques ciblés. Vérifiez les noms avec `lsblk` avant de valider.
+
 ```bash
 sudo pvcreate /dev/sdb /dev/sdc        # initialiser des disques
 sudo vgcreate vg_data /dev/sdb /dev/sdc
 sudo lvcreate -L 50G -n lv_projets vg_data
 sudo mkfs.ext4 /dev/vg_data/lv_projets
+sudo mkdir -p /projets
 sudo mount /dev/vg_data/lv_projets /projets
 
 # Agrandir un volume ET son système de fichiers en une commande

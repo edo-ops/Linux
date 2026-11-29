@@ -12,7 +12,8 @@
 set -euo pipefail
 
 SOURCE="${1:?Usage: $0 <répertoire>}"
-DEST="/var/backups"
+DEST="${DEST:-$HOME/backups}"     # surchargeable : DEST=/var/backups avec sudo
+mkdir -p "$DEST"
 DATE="$(date +%F_%H%M)"
 
 tar czf "${DEST}/backup_${DATE}.tar.gz" "$SOURCE"
@@ -27,6 +28,7 @@ chmod +x sauvegarde.sh
 - `#!/usr/bin/env bash` (*shebang*) indique l'interpréteur.
 - `set -e` : arrêt à la première erreur. `set -u` : erreur si variable non définie. `set -o pipefail` : un tube échoue si l'une de ses commandes échoue.
 - **Toujours mettre les variables entre guillemets** : `"$var"`.
+- Ici `DEST` pointe vers `$HOME/backups` pour pouvoir être lancé sans root. Pour écrire dans `/var/backups` (répertoire `root:root`), utilisez `sudo DEST=/var/backups ./sauvegarde.sh /etc`.
 
 ## 15.2 Variables spéciales
 
@@ -80,7 +82,7 @@ done < fichier.txt
 compteur=0
 while [[ $compteur -lt 3 ]]; do
     echo "$compteur"
-    ((compteur++))
+    ((++compteur))
 done
 ```
 

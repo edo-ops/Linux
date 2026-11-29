@@ -32,7 +32,7 @@ commande 2> /dev/null       # jeter les erreurs
 Le tube `|` envoie la sortie d'une commande vers l'entrée de la suivante.
 
 ```bash
-ls -l | wc -l                                  # compter les fichiers
+find . -maxdepth 1 -type f | wc -l             # compter les fichiers du répertoire courant
 ps aux | grep nginx                            # filtrer les processus
 cat access.log | cut -d' ' -f1 | sort | uniq -c | sort -rn | head
 # → top 10 des adresses IP les plus fréquentes
