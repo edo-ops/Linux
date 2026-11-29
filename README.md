@@ -11,7 +11,8 @@ Un cours progressif pour apprendre à utiliser et administrer un système Linux 
 - **Débutant** : suivez les parties 1 à 3 dans l'ordre, en tapant chaque commande, puis faites les exercices du niveau correspondant ([chapitre 27](05-reference-pratique/27-exercices.md)).
 - **Administrateur** : allez directement à la partie voulue ; chaque chapitre est autonome et renvoie vers les chapitres liés.
 - **Dépannage rapide** : consultez l'[aide-mémoire](05-reference-pratique/26-aide-memoire.md) et la [méthode de dépannage](04-exploitation-securite/25-depannage.md).
-- Testez sur une **machine jetable** (VM ou conteneur) : certaines commandes sont destructrices.
+- **Pratique** : les 26 exercices du chapitre 27 ont leurs pistes et [corrigés](05-reference-pratique/corriges-exercices.md).
+- Testez sur une **machine jetable** : un conteneur suffit pour les premiers chapitres, mais les exercices avancés nécessitent une VM avec accès root. Certaines commandes sont destructrices.
 
 ## Partie 1 — Les bases
 

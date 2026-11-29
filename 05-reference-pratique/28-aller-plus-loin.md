@@ -1,4 +1,4 @@
-[← 27. Exercices](27-exercices.md) · [Sommaire](../README.md)
+[← 27. Exercices](27-exercices.md) · [Sommaire](../README.md) · [Corrigés](corriges-exercices.md)
 
 ---
 
@@ -32,4 +32,4 @@
 
 ---
 
-[← 27. Exercices](27-exercices.md) · [Sommaire](../README.md)
+[← 27. Exercices](27-exercices.md) · [Sommaire](../README.md) · [Corrigés](corriges-exercices.md)
