@@ -1,4 +1,4 @@
-[Sommaire](README.md) · [02. Le terminal et le shell →](02-terminal-et-shell.md)
+[Sommaire](../README.md) · [02. Le terminal et le shell →](02-terminal-et-shell.md)
 
 ---
 
@@ -35,4 +35,4 @@ Une **distribution** assemble tout cela : noyau, outils, gestionnaire de paquets
 
 ---
 
-[Sommaire](README.md) · [02. Le terminal et le shell →](02-terminal-et-shell.md)
+[Sommaire](../README.md) · [02. Le terminal et le shell →](02-terminal-et-shell.md)

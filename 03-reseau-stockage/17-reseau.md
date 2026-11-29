@@ -1,4 +1,4 @@
-[← 16. Planification de tâches](16-planification.md) · [Sommaire](README.md) · [18. SSH →](18-ssh.md)
+[← 16. Planification de tâches](../02-administration/16-planification.md) · [Sommaire](../README.md) · [18. SSH →](18-ssh.md)
 
 ---
 
@@ -140,4 +140,4 @@ Sous le capot, ces outils pilotent **nftables** (`sudo nft list ruleset`), qui r
 
 ---
 
-[← 16. Planification de tâches](16-planification.md) · [Sommaire](README.md) · [18. SSH →](18-ssh.md)
+[← 16. Planification de tâches](../02-administration/16-planification.md) · [Sommaire](../README.md) · [18. SSH →](18-ssh.md)

@@ -1,4 +1,4 @@
-[← 07. Traitement de texte en ligne de commande](07-traitement-de-texte.md) · [Sommaire](README.md) · [09. Utilisateurs et groupes →](09-utilisateurs-et-groupes.md)
+[← 07. Traitement de texte en ligne de commande](07-traitement-de-texte.md) · [Sommaire](../README.md) · [09. Utilisateurs et groupes →](../02-administration/09-utilisateurs-et-groupes.md)
 
 ---
 
@@ -45,4 +45,4 @@ Pour apprendre : lancez `vimtutor`.
 
 ---
 
-[← 07. Traitement de texte en ligne de commande](07-traitement-de-texte.md) · [Sommaire](README.md) · [09. Utilisateurs et groupes →](09-utilisateurs-et-groupes.md)
+[← 07. Traitement de texte en ligne de commande](07-traitement-de-texte.md) · [Sommaire](../README.md) · [09. Utilisateurs et groupes →](../02-administration/09-utilisateurs-et-groupes.md)

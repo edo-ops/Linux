@@ -1,4 +1,4 @@
-[← 08. Éditeurs de texte](08-editeurs.md) · [Sommaire](README.md) · [10. Permissions →](10-permissions.md)
+[← 08. Éditeurs de texte](../01-bases/08-editeurs.md) · [Sommaire](../README.md) · [10. Permissions →](10-permissions.md)
 
 ---
 
@@ -83,4 +83,4 @@ Une erreur de syntaxe dans `/etc/sudoers` peut vous priver de `sudo` : utilisez 
 
 ---
 
-[← 08. Éditeurs de texte](08-editeurs.md) · [Sommaire](README.md) · [10. Permissions →](10-permissions.md)
+[← 08. Éditeurs de texte](../01-bases/08-editeurs.md) · [Sommaire](../README.md) · [10. Permissions →](10-permissions.md)

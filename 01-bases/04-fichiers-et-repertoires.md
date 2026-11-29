@@ -1,4 +1,4 @@
-[← 03. L'arborescence du système de fichiers](03-arborescence.md) · [Sommaire](README.md) · [05. Lire, chercher et filtrer →](05-lire-chercher-filtrer.md)
+[← 03. L'arborescence du système de fichiers](03-arborescence.md) · [Sommaire](../README.md) · [05. Lire, chercher et filtrer →](05-lire-chercher-filtrer.md)
 
 ---
 
@@ -63,4 +63,4 @@ df -h                 # espace disque par système de fichiers
 
 ---
 
-[← 03. L'arborescence du système de fichiers](03-arborescence.md) · [Sommaire](README.md) · [05. Lire, chercher et filtrer →](05-lire-chercher-filtrer.md)
+[← 03. L'arborescence du système de fichiers](03-arborescence.md) · [Sommaire](../README.md) · [05. Lire, chercher et filtrer →](05-lire-chercher-filtrer.md)

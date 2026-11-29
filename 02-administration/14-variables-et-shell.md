@@ -1,4 +1,4 @@
-[← 13. systemd et les services](13-systemd.md) · [Sommaire](README.md) · [15. Scripts Bash →](15-scripts-bash.md)
+[← 13. systemd et les services](13-systemd.md) · [Sommaire](../README.md) · [15. Scripts Bash →](15-scripts-bash.md)
 
 ---
 
@@ -65,4 +65,4 @@ commande1 ; commande2    # exécution séquentielle, quel que soit le résultat
 
 ---
 
-[← 13. systemd et les services](13-systemd.md) · [Sommaire](README.md) · [15. Scripts Bash →](15-scripts-bash.md)
+[← 13. systemd et les services](13-systemd.md) · [Sommaire](../README.md) · [15. Scripts Bash →](15-scripts-bash.md)

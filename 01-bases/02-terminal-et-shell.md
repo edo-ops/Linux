@@ -1,4 +1,4 @@
-[← 01. Introduction à Linux](01-introduction.md) · [Sommaire](README.md) · [03. L'arborescence du système de fichiers →](03-arborescence.md)
+[← 01. Introduction à Linux](01-introduction.md) · [Sommaire](../README.md) · [03. L'arborescence du système de fichiers →](03-arborescence.md)
 
 ---
 
@@ -69,7 +69,7 @@ Les pages de manuel sont organisées en **sections** : 1 (commandes), 5 (formats
 | `Ctrl + R` | recherche inversée dans l'historique |
 | `Ctrl + C` | interrompre la commande en cours |
 | `Ctrl + D` | fin de saisie / fermer le shell |
-| `Ctrl + Z` | suspendre la commande (voir [§12](12-processus.md)) |
+| `Ctrl + Z` | suspendre la commande (voir [§12](../02-administration/12-processus.md)) |
 | `Ctrl + L` | effacer l'écran (équivalent de `clear`) |
 | `Ctrl + A` / `Ctrl + E` | début / fin de ligne |
 | `Ctrl + U` / `Ctrl + K` | effacer vers le début / vers la fin |
@@ -116,4 +116,4 @@ cp config.conf{,.bak}    # équivaut à cp config.conf config.conf.bak
 
 ---
 
-[← 01. Introduction à Linux](01-introduction.md) · [Sommaire](README.md) · [03. L'arborescence du système de fichiers →](03-arborescence.md)
+[← 01. Introduction à Linux](01-introduction.md) · [Sommaire](../README.md) · [03. L'arborescence du système de fichiers →](03-arborescence.md)

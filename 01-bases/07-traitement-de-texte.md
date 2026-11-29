@@ -1,4 +1,4 @@
-[← 06. Redirections et tubes](06-redirections-et-tubes.md) · [Sommaire](README.md) · [08. Éditeurs de texte →](08-editeurs.md)
+[← 06. Redirections et tubes](06-redirections-et-tubes.md) · [Sommaire](../README.md) · [08. Éditeurs de texte →](08-editeurs.md)
 
 ---
 
@@ -45,4 +45,4 @@ awk 'END {print NR}' f.txt                   # nombre de lignes
 
 ---
 
-[← 06. Redirections et tubes](06-redirections-et-tubes.md) · [Sommaire](README.md) · [08. Éditeurs de texte →](08-editeurs.md)
+[← 06. Redirections et tubes](06-redirections-et-tubes.md) · [Sommaire](../README.md) · [08. Éditeurs de texte →](08-editeurs.md)

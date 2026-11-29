@@ -1,4 +1,4 @@
-[← 14. Variables d'environnement et configuration du shell](14-variables-et-shell.md) · [Sommaire](README.md) · [16. Planification de tâches →](16-planification.md)
+[← 14. Variables d'environnement et configuration du shell](14-variables-et-shell.md) · [Sommaire](../README.md) · [16. Planification de tâches →](16-planification.md)
 
 ---
 
@@ -134,4 +134,4 @@ trap 'rm -rf "$tmp"' EXIT       # exécuté à la sortie du script, quoi qu'il a
 
 ---
 
-[← 14. Variables d'environnement et configuration du shell](14-variables-et-shell.md) · [Sommaire](README.md) · [16. Planification de tâches →](16-planification.md)
+[← 14. Variables d'environnement et configuration du shell](14-variables-et-shell.md) · [Sommaire](../README.md) · [16. Planification de tâches →](16-planification.md)

@@ -1,4 +1,4 @@
-[← 04. Gérer les fichiers et les répertoires](04-fichiers-et-repertoires.md) · [Sommaire](README.md) · [06. Redirections et tubes →](06-redirections-et-tubes.md)
+[← 04. Gérer les fichiers et les répertoires](04-fichiers-et-repertoires.md) · [Sommaire](../README.md) · [06. Redirections et tubes →](06-redirections-et-tubes.md)
 
 ---
 
@@ -68,4 +68,4 @@ Alternatives rapides : `locate nom` (base indexée, `sudo updatedb` pour la rafr
 
 ---
 
-[← 04. Gérer les fichiers et les répertoires](04-fichiers-et-repertoires.md) · [Sommaire](README.md) · [06. Redirections et tubes →](06-redirections-et-tubes.md)
+[← 04. Gérer les fichiers et les répertoires](04-fichiers-et-repertoires.md) · [Sommaire](../README.md) · [06. Redirections et tubes →](06-redirections-et-tubes.md)

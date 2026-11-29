@@ -1,4 +1,4 @@
-[← 05. Lire, chercher et filtrer](05-lire-chercher-filtrer.md) · [Sommaire](README.md) · [07. Traitement de texte en ligne de commande →](07-traitement-de-texte.md)
+[← 05. Lire, chercher et filtrer](05-lire-chercher-filtrer.md) · [Sommaire](../README.md) · [07. Traitement de texte en ligne de commande →](07-traitement-de-texte.md)
 
 ---
 
@@ -61,4 +61,4 @@ Avec `'EOF'` entre guillemets, les variables ne sont pas interprétées.
 
 ---
 
-[← 05. Lire, chercher et filtrer](05-lire-chercher-filtrer.md) · [Sommaire](README.md) · [07. Traitement de texte en ligne de commande →](07-traitement-de-texte.md)
+[← 05. Lire, chercher et filtrer](05-lire-chercher-filtrer.md) · [Sommaire](../README.md) · [07. Traitement de texte en ligne de commande →](07-traitement-de-texte.md)

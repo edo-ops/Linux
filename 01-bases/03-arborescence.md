@@ -1,4 +1,4 @@
-[← 02. Le terminal et le shell](02-terminal-et-shell.md) · [Sommaire](README.md) · [04. Gérer les fichiers et les répertoires →](04-fichiers-et-repertoires.md)
+[← 02. Le terminal et le shell](02-terminal-et-shell.md) · [Sommaire](../README.md) · [04. Gérer les fichiers et les répertoires →](04-fichiers-et-repertoires.md)
 
 ---
 
@@ -75,4 +75,4 @@ tree -L 2           # arborescence sur 2 niveaux (paquet « tree »)
 
 ---
 
-[← 02. Le terminal et le shell](02-terminal-et-shell.md) · [Sommaire](README.md) · [04. Gérer les fichiers et les répertoires →](04-fichiers-et-repertoires.md)
+[← 02. Le terminal et le shell](02-terminal-et-shell.md) · [Sommaire](../README.md) · [04. Gérer les fichiers et les répertoires →](04-fichiers-et-repertoires.md)

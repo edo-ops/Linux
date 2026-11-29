@@ -1,4 +1,4 @@
-[← 25. Méthode de dépannage](25-depannage.md) · [Sommaire](README.md) · [27. Exercices →](27-exercices.md)
+[← 25. Méthode de dépannage](../04-exploitation-securite/25-depannage.md) · [Sommaire](../README.md) · [27. Exercices →](27-exercices.md)
 
 ---
 
@@ -58,4 +58,4 @@
 
 ---
 
-[← 25. Méthode de dépannage](25-depannage.md) · [Sommaire](README.md) · [27. Exercices →](27-exercices.md)
+[← 25. Méthode de dépannage](../04-exploitation-securite/25-depannage.md) · [Sommaire](../README.md) · [27. Exercices →](27-exercices.md)

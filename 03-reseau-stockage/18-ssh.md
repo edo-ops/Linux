@@ -1,4 +1,4 @@
-[← 17. Réseau](17-reseau.md) · [Sommaire](README.md) · [19. Disques, partitions et systèmes de fichiers →](19-disques.md)
+[← 17. Réseau](17-reseau.md) · [Sommaire](../README.md) · [19. Disques, partitions et systèmes de fichiers →](19-disques.md)
 
 ---
 
@@ -86,4 +86,4 @@ sudo systemctl reload ssh          # le service s'appelle « sshd » sous Red Ha
 
 ---
 
-[← 17. Réseau](17-reseau.md) · [Sommaire](README.md) · [19. Disques, partitions et systèmes de fichiers →](19-disques.md)
+[← 17. Réseau](17-reseau.md) · [Sommaire](../README.md) · [19. Disques, partitions et systèmes de fichiers →](19-disques.md)

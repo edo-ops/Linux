@@ -1,4 +1,4 @@
-[← 11. Gestion des paquets](11-paquets.md) · [Sommaire](README.md) · [13. systemd et les services →](13-systemd.md)
+[← 11. Gestion des paquets](11-paquets.md) · [Sommaire](../README.md) · [13. systemd et les services →](13-systemd.md)
 
 ---
 
@@ -78,4 +78,4 @@ lsof +L1                   # fichiers supprimés mais encore ouverts (espace non
 
 ---
 
-[← 11. Gestion des paquets](11-paquets.md) · [Sommaire](README.md) · [13. systemd et les services →](13-systemd.md)
+[← 11. Gestion des paquets](11-paquets.md) · [Sommaire](../README.md) · [13. systemd et les services →](13-systemd.md)

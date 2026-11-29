@@ -1,4 +1,4 @@
-[← 12. Processus et tâches](12-processus.md) · [Sommaire](README.md) · [14. Variables d'environnement et configuration du shell →](14-variables-et-shell.md)
+[← 12. Processus et tâches](12-processus.md) · [Sommaire](../README.md) · [14. Variables d'environnement et configuration du shell →](14-variables-et-shell.md)
 
 ---
 
@@ -78,7 +78,7 @@ journalctl -u nginx --since "1 hour ago"
 journalctl -u nginx -n 50 --no-pager  # 50 dernières lignes
 ```
 
-Voir aussi [§21](21-journaux.md).
+Voir aussi [§21](../04-exploitation-securite/21-journaux.md).
 
 ## 13.5 Cibles (*targets*)
 
@@ -92,4 +92,4 @@ sudo systemctl isolate rescue.target        # passer en mode secours
 
 ---
 
-[← 12. Processus et tâches](12-processus.md) · [Sommaire](README.md) · [14. Variables d'environnement et configuration du shell →](14-variables-et-shell.md)
+[← 12. Processus et tâches](12-processus.md) · [Sommaire](../README.md) · [14. Variables d'environnement et configuration du shell →](14-variables-et-shell.md)

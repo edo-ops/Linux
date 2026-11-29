@@ -1,4 +1,4 @@
-[← 09. Utilisateurs et groupes](09-utilisateurs-et-groupes.md) · [Sommaire](README.md) · [11. Gestion des paquets →](11-paquets.md)
+[← 09. Utilisateurs et groupes](09-utilisateurs-et-groupes.md) · [Sommaire](../README.md) · [11. Gestion des paquets →](11-paquets.md)
 
 ---
 
@@ -81,4 +81,4 @@ setfacl -x u:bob fichier.txt        # retirer l'entrée de bob
 
 ---
 
-[← 09. Utilisateurs et groupes](09-utilisateurs-et-groupes.md) · [Sommaire](README.md) · [11. Gestion des paquets →](11-paquets.md)
+[← 09. Utilisateurs et groupes](09-utilisateurs-et-groupes.md) · [Sommaire](../README.md) · [11. Gestion des paquets →](11-paquets.md)

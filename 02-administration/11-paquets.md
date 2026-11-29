@@ -1,4 +1,4 @@
-[← 10. Permissions](10-permissions.md) · [Sommaire](README.md) · [12. Processus et tâches →](12-processus.md)
+[← 10. Permissions](10-permissions.md) · [Sommaire](../README.md) · [12. Processus et tâches →](12-processus.md)
 
 ---
 
@@ -77,4 +77,4 @@ sudo make install
 
 ---
 
-[← 10. Permissions](10-permissions.md) · [Sommaire](README.md) · [12. Processus et tâches →](12-processus.md)
+[← 10. Permissions](10-permissions.md) · [Sommaire](../README.md) · [12. Processus et tâches →](12-processus.md)

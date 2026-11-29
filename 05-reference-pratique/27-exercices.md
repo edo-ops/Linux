@@ -1,4 +1,4 @@
-[← 26. Aide-mémoire](26-aide-memoire.md) · [Sommaire](README.md) · [28. Pour aller plus loin →](28-aller-plus-loin.md)
+[← 26. Aide-mémoire](26-aide-memoire.md) · [Sommaire](../README.md) · [28. Pour aller plus loin →](28-aller-plus-loin.md)
 
 ---
 
@@ -52,4 +52,4 @@ Les exercices ne dépendent d'aucune infrastructure particulière : une machine 
 
 ---
 
-[← 26. Aide-mémoire](26-aide-memoire.md) · [Sommaire](README.md) · [28. Pour aller plus loin →](28-aller-plus-loin.md)
+[← 26. Aide-mémoire](26-aide-memoire.md) · [Sommaire](../README.md) · [28. Pour aller plus loin →](28-aller-plus-loin.md)

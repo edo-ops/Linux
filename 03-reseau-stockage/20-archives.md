@@ -1,4 +1,4 @@
-[← 19. Disques, partitions et systèmes de fichiers](19-disques.md) · [Sommaire](README.md) · [21. Journaux et logs →](21-journaux.md)
+[← 19. Disques, partitions et systèmes de fichiers](19-disques.md) · [Sommaire](../README.md) · [21. Journaux et logs →](../04-exploitation-securite/21-journaux.md)
 
 ---
 
@@ -25,4 +25,4 @@ Mnémotechnique : « **c**réer = `czf` », « e**x**traire = `xzf` », « lis**
 
 ---
 
-[← 19. Disques, partitions et systèmes de fichiers](19-disques.md) · [Sommaire](README.md) · [21. Journaux et logs →](21-journaux.md)
+[← 19. Disques, partitions et systèmes de fichiers](19-disques.md) · [Sommaire](../README.md) · [21. Journaux et logs →](../04-exploitation-securite/21-journaux.md)

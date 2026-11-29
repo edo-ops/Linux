@@ -1,4 +1,4 @@
-[← 18. SSH](18-ssh.md) · [Sommaire](README.md) · [20. Archives et compression →](20-archives.md)
+[← 18. SSH](18-ssh.md) · [Sommaire](../README.md) · [20. Archives et compression →](20-archives.md)
 
 ---
 
@@ -108,4 +108,4 @@ sudo fsck -f /dev/sdb1        # jamais sur un système de fichiers monté
 
 ---
 
-[← 18. SSH](18-ssh.md) · [Sommaire](README.md) · [20. Archives et compression →](20-archives.md)
+[← 18. SSH](18-ssh.md) · [Sommaire](../README.md) · [20. Archives et compression →](20-archives.md)

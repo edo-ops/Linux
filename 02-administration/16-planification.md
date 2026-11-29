@@ -1,4 +1,4 @@
-[← 15. Scripts Bash](15-scripts-bash.md) · [Sommaire](README.md) · [17. Réseau →](17-reseau.md)
+[← 15. Scripts Bash](15-scripts-bash.md) · [Sommaire](../README.md) · [17. Réseau →](../03-reseau-stockage/17-reseau.md)
 
 ---
 
@@ -83,4 +83,4 @@ atrm 3     # supprimer la tâche 3
 
 ---
 
-[← 15. Scripts Bash](15-scripts-bash.md) · [Sommaire](README.md) · [17. Réseau →](17-reseau.md)
+[← 15. Scripts Bash](15-scripts-bash.md) · [Sommaire](../README.md) · [17. Réseau →](../03-reseau-stockage/17-reseau.md)
