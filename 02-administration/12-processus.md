@@ -30,7 +30,7 @@ kill PID               # envoie SIGTERM (15) : demande l'arrêt propre
 kill -9 PID            # SIGKILL : arrêt brutal, non interceptable
 kill -HUP PID          # SIGHUP : souvent « recharger la configuration »
 killall nginx          # par nom
-pkill -f "mon script"  # par motif sur la ligne de commande
+pkill -x nginx         # par nom exact (plus sûr que -f)
 kill -l                # liste des signaux
 ```
 
@@ -42,7 +42,7 @@ kill -l                # liste des signaux
 | `SIGTERM` | 15 | arrêt poli (par défaut) |
 | `SIGSTOP` / `SIGCONT` | 19 / 18 | suspendre / reprendre |
 
-> **Bonne pratique** : essayez toujours `SIGTERM` d'abord ; `SIGKILL` seulement si le processus ne réagit pas (il ne pourra pas fermer proprement ses fichiers).
+> **Bonne pratique** : essayez toujours `SIGTERM` d'abord ; `SIGKILL` seulement si le processus ne réagit pas (il ne pourra pas fermer proprement ses fichiers). `pkill -f` correspond à toute la ligne de commande : `pkill -f "mon script"` peut tuer un éditeur ou un shell contenant cette chaîne. Vérifiez d'abord avec `pgrep -af motif`, puis préférez `pkill -x nom`.
 
 ## 12.3 Premier plan et arrière-plan
 

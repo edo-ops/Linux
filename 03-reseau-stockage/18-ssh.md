@@ -71,16 +71,21 @@ Fichier `/etc/ssh/sshd_config` (ou un fichier dans `/etc/ssh/sshd_config.d/`) :
 
 ```text
 PermitRootLogin no
-PasswordAuthentication no
 PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+AuthenticationMethods publickey
 AllowUsers alice bob
 MaxAuthTries 3
 ```
 
 ```bash
 sudo sshd -t                       # vérifier la syntaxe AVANT de recharger
+sudo sshd -T | grep -E 'passwordauthentication|kbdinteractiveauthentication|authenticationmethods'
 sudo systemctl reload ssh          # le service s'appelle « sshd » sous Red Hat
 ```
+
+Vérifiez la configuration **effective** avec `sshd -T` : les fichiers de `/etc/ssh/sshd_config.d/` sont également lus et une directive qui y figure peut outrepasser `sshd_config`. `AuthenticationMethods publickey` est la formulation la plus stricte pour imposer la clé.
 
 > ⚠️ Gardez une session ouverte pendant que vous testez une nouvelle connexion dans un second terminal, pour ne pas vous enfermer dehors.
 

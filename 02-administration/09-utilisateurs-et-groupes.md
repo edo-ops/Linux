@@ -15,7 +15,7 @@
 | Fichier | Contenu |
 |---|---|
 | `/etc/passwd` | liste des comptes (nom, UID, GID, commentaire, home, shell) |
-| `/etc/shadow` | empreintes des mots de passe (lisible seulement par root) |
+| `/etc/shadow` | empreintes des mots de passe (`600 root:root` ou `640 root:shadow` sur Debian) |
 | `/etc/group` | liste des groupes et de leurs membres |
 | `/etc/sudoers`, `/etc/sudoers.d/` | règles `sudo` |
 
@@ -48,8 +48,9 @@ sudo passwd alice                       # définir son mot de passe
 sudo usermod -aG sudo alice             # ajouter au groupe sudo (Debian/Ubuntu)
 sudo usermod -aG wheel alice            # idem sous Red Hat / Fedora
 sudo usermod -s /usr/sbin/nologin bob   # interdire la connexion interactive
-sudo usermod -L alice                   # verrouiller le compte  (-U pour déverrouiller)
-sudo userdel -r alice                   # supprimer le compte ET son home
+sudo usermod -L alice                   # verrouille le MOT DE PASSE (-U pour déverrouiller)
+sudo usermod -e 1 alice                 # expire le compte : coupe aussi les connexions par clé
+sudo userdel -r alice                   # ⚠️ supprime le compte, son home ET sa file de courrier
 
 sudo groupadd equipe                    # créer un groupe
 sudo usermod -aG equipe alice           # ajouter alice au groupe
@@ -58,6 +59,8 @@ sudo groupdel equipe                    # supprimer le groupe
 ```
 
 > ⚠️ Avec `usermod`, l'option **`-a` est indispensable** : sans elle, `-G` *remplace* tous les groupes secondaires de l'utilisateur. Les changements de groupe ne s'appliquent qu'à la **prochaine connexion** (ou via `newgrp`).
+>
+> ⚠️ `userdel -r` est irréversible : il supprime le home, y compris des fichiers appartenant à d'autres utilisateurs, et la file de courrier. Sauvegardez si besoin avant de l'employer.
 
 Sur Debian/Ubuntu, `adduser alice` est un assistant plus convivial que `useradd`.
 
