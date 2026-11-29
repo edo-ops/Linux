@@ -1,4 +1,4 @@
-# Cours Linux complet
+# Cours Linux
 
 Un cours progressif pour apprendre à utiliser et administrer un système Linux en ligne de commande, des premiers pas jusqu'à l'automatisation et la sécurité. Chaque chapitre est un fichier indépendant : lisez-les dans l'ordre ou piochez le thème dont vous avez besoin.
 
