@@ -12,6 +12,7 @@ Un cours progressif pour apprendre à utiliser et administrer un système Linux 
 - **Administrateur** : allez directement à la partie voulue ; chaque chapitre est autonome et renvoie vers les chapitres liés.
 - **Dépannage rapide** : consultez l'[aide-mémoire](05-reference-pratique/26-aide-memoire.md) et la [méthode de dépannage](04-exploitation-securite/25-depannage.md).
 - **Pratique** : les 26 exercices du chapitre 27 ont leurs pistes et [corrigés](05-reference-pratique/corriges-exercices.md).
+- **Projet final** : mettez en œuvre un serveur routeur avec DHCP, DNS, LDAP et FTP dans le [chapitre 29](06-projet-final/29-tp-final.md).
 - Testez sur une **machine jetable** : un conteneur suffit pour les premiers chapitres, mais les exercices avancés nécessitent une VM avec accès root. Certaines commandes sont destructrices.
 
 ## Partie 1 — Les bases
@@ -66,6 +67,12 @@ Un cours progressif pour apprendre à utiliser et administrer un système Linux 
 | 26 | [Aide-mémoire](05-reference-pratique/26-aide-memoire.md) | Récapitulatif des commandes |
 | 27 | [Exercices](05-reference-pratique/27-exercices.md) | 26 exercices gradués |
 | 28 | [Pour aller plus loin](05-reference-pratique/28-aller-plus-loin.md) | Ressources et sujets suivants |
+
+## Partie 6 — Projet final
+
+| N° | Chapitre | Contenu |
+|---|---|---|
+| 29 | [TP final : serveur routeur et services LAN](06-projet-final/29-tp-final.md) | 2 cartes réseau, routage/NAT, DHCP, DNS, LDAP, FTP, nftables |
 
 ## Licence
 

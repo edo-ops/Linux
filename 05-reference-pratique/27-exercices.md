@@ -62,6 +62,8 @@ Chapitres utiles : [§17](../03-reseau-stockage/17-reseau.md), [§18](../03-rese
 25. Listez les ports en écoute et justifiez, pour chacun, le processus et la raison de son exposition.
 26. Installez `fail2ban`, provoquez volontairement plusieurs échecs de connexion SSH depuis une autre machine et vérifiez le bannissement.
 
+Pour un projet complet réunissant tous ces services, passez au [TP final](../06-projet-final/29-tp-final.md).
+
 ---
 
 [← 26. Aide-mémoire](26-aide-memoire.md) · [Sommaire](../README.md) · [Corrigés](corriges-exercices.md) · [28. Pour aller plus loin →](28-aller-plus-loin.md)

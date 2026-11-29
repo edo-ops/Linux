@@ -1,4 +1,4 @@
-[← 27. Exercices](27-exercices.md) · [Sommaire](../README.md) · [Corrigés](corriges-exercices.md)
+[← 27. Exercices](27-exercices.md) · [Sommaire](../README.md) · [Corrigés](corriges-exercices.md) · [29. TP final →](../06-projet-final/29-tp-final.md)
 
 ---
 
@@ -37,4 +37,4 @@
 
 ---
 
-[← 27. Exercices](27-exercices.md) · [Sommaire](../README.md) · [Corrigés](corriges-exercices.md)
+[← 27. Exercices](27-exercices.md) · [Sommaire](../README.md) · [Corrigés](corriges-exercices.md) · [29. TP final →](../06-projet-final/29-tp-final.md)
